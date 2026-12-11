@@ -269,6 +269,18 @@ CSS += r"""
   .ferias__stand { white-space: normal; }
 }
 """
+CSS += r"""
+/* calidad: líquidos penetrantes con fotos */
+.pen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: center; margin-top: 72px; padding-top: 72px; border-top: 1px solid var(--line); }
+.pen h3 { margin: 0 0 12px; font-size: 24px; font-weight: 500; color: var(--title); }
+.pen p { margin: 0; font-size: 17px; line-height: 1.7; color: var(--muted); max-width: 42ch; }
+.pen__fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pen__fotos img { width: 100%; height: auto; display: block; }
+@media (max-width: 900px) {
+  .pen { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 48px; padding-top: 48px; }
+  .pen__fotos { gap: 8px; }
+}
+"""
 open(R + 'assets/v10.css', 'w', encoding='utf-8').write(CSS)
 JS = r'''(function () {
   var cuerpo = document.body;
@@ -827,6 +839,16 @@ CAL += f'''<section class="sec foto-entera" id="ensayos" aria-labelledby="t-ens"
       <div class="cell">{ICON['presion']}<h3>Pruebas de presión</h3><p>Estanqueidad con presión hidrostática o neumática, según su especificación.</p></div>
       <div class="cell">{ICON['penetrantes']}<h3>Líquidos penetrantes</h3><p>Grietas, poros y faltas de fusión abiertas a la superficie. Certificación EN ISO 9712, nivel II.</p></div>
       <div class="cell">{ICON['helio']}<h3>Pruebas de helio</h3><p>Detección de fugas con helio en piezas que exigen una estanqueidad muy alta.</p></div>
+    </div>
+    <div class="pen" id="penetrantes">
+      <div class="pen__txt">
+        <h3>Líquidos penetrantes</h3>
+        <p>Aplicamos el penetrante rojo sobre las superficies mecanizadas y revisamos la pieza entera. Así detectamos cualquier grieta o poro abierto a la superficie antes de enviarla.</p>
+      </div>
+      <div class="pen__fotos">
+        <img src="./assets/penetrantes-frontal.webp" alt="Carcasa de acero fundido con el penetrante rojo aplicado en las bridas, vista de frente" width="864" height="1152" loading="lazy">
+        <img src="./assets/penetrantes-lateral.webp" alt="La misma carcasa con el penetrante rojo en la brida, vista lateral sobre los caballetes" width="864" height="1152" loading="lazy">
+      </div>
     </div>
   </div>
 </section>
